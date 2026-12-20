@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f2f6f4"><title>Lotto Simple | 로또 번호 조합</title>
+<style>
+:root{color-scheme:light;--ink:#132b25;--muted:#48635a;--green:#086449;--line:#cddbd4;--paper:#fff;--bg:#f1f6f3;font-family:system-ui,-apple-system,"Malgun Gothic",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);line-height:1.5}main{margin:auto;max-width:780px;padding:24px clamp(12px,4vw,28px) 48px}header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 16px}h1{font-size:clamp(25px,5vw,34px);letter-spacing:-.05em;margin:0}h1 span{color:var(--green)}.pill{background:#e1eee7;border-radius:99px;padding:5px 10px;font-weight:700;font-size:.85rem;white-space:nowrap;color:#204d3b}section{background:var(--paper);border:1px solid var(--line);border-radius:18px;margin:0 0 14px;padding:clamp(13px,3.7vw,24px)}h2{font-size:1.25rem;letter-spacing:-.035em;margin:0 0 5px}p{margin:4px 0 10px}.sub,small,summary{color:var(--muted);font-size:.9rem}button,input,select{font:inherit;color:inherit}button,a,input,select,summary{touch-action:manipulation}button{cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}:focus-visible{outline:3px solid #1b8c68;outline-offset:3px}.legend,.actions{display:flex;flex-wrap:wrap;gap:7px;align-items:center}.legend{margin:12px 0}.legend span{padding:3px 8px;border-radius:7px;font-size:.86rem;border:1px solid rgba(0,0,0,.07)}.c0{background:#edf0ef;color:#43554e}.c1{background:#e2eefb;color:#184e7c}.c2{background:#cdeedf;color:#145942}.c3{background:#ffe8a7;color:#664300}.c4{background:#f8c9bb;color:#792d28}.grid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px}.num{position:relative;display:grid;place-content:center;line-height:1.12;gap:3px;text-align:center;border:2px solid transparent;border-radius:10px;min-width:0;min-height:49px;padding:5px 0}.num strong{font-size:1.05rem}.num small{color:inherit;font-size:.78rem}.num[aria-pressed=true]{border-color:#9b2f45;box-shadow:0 0 0 1px #9b2f45 inset}.num[aria-pressed=true] strong{text-decoration:line-through}.num[aria-pressed=true]::after{content:"×";position:absolute;right:2px;top:0;font-size:.82rem;color:#8b1e32;font-weight:900}.selected{margin:12px 0 8px;display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}.selected strong{color:#8b1e32}.list{overflow-wrap:anywhere;font-size:.92rem;color:var(--muted)}.btn{display:inline-flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--line);border-radius:9px;min-height:41px;padding:6px 12px;font-weight:670;text-decoration:none;color:var(--ink)}.primary{background:#086449;color:white;border-color:#086449}.run{width:100%;font-size:1.05rem;margin-top:14px;min-height:47px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}fieldset{margin:0;min-width:0;border:1px solid var(--line);border-radius:10px;padding:7px 10px 10px}legend{font-weight:700;font-size:.9rem;padding:0 4px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:7px}label.caption{display:grid;gap:3px;font-size:.86rem;color:var(--muted)}input[type=number],select{min-height:38px;padding:5px 6px;border:1px solid var(--line);border-radius:6px;min-width:0;width:100%;background:#fbfdfb}.checkgrid{display:flex;gap:4px 9px;flex-wrap:wrap}.checkgrid label{display:inline-flex;gap:2px;align-items:center;min-height:33px;cursor:pointer;font-size:.89rem;white-space:nowrap}.checkgrid input{accent-color:var(--green);width:15px;height:15px;margin:0 3px 0 0}.status{margin:7px 0 0;min-height:1.35em;font-size:.92rem;color:var(--muted)}.warn{color:#8b2835;font-weight:700}.data{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap}.draws{display:grid;grid-template-columns:1fr 1fr;gap:5px 12px;margin-top:7px;font-size:.9rem}.result{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:7px;border-bottom:1px solid var(--line);padding:11px 0}.combo{display:flex;gap:4px}.ball{display:grid;place-content:center;width:32px;height:32px;border-radius:50%;font-weight:750;font-size:.9rem}.stats{background:#edf6f1;padding:8px 10px;border-radius:8px;font-weight:650;margin:12px 0}.notice{font-size:.9rem;color:var(--muted);margin-top:14px}.spacer{margin-top:12px}[hidden]{display:none!important}@media(max-width:560px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}.draws{grid-template-columns:1fr}.result small{flex:1 1 100%;order:3}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style></head>
+<body><main>
+<header><h1>Lotto <span>Simple</span></h1><span class="pill">로또 6/45</span></header>
+<section aria-labelledby="freq"><h2 id="freq">최근 10회 번호 분포</h2><div class="data"><p class="sub" id="source" aria-live="polite"></p><button id="refresh" class="btn" type="button">데이터 새로고침</button></div><p class="sub">번호를 누르면 제외돼요. 다시 누르면 취소돼요.</p><div class="legend" aria-label="출현 횟수 색상"><span class="c0">0회</span><span class="c1">1회</span><span class="c2">2회</span><span class="c3">3회</span><span class="c4">4회 이상</span></div><div id="grid" class="grid" aria-label="제외할 번호 선택"></div>
+<div class="selected"><div><strong id="excludedCount" aria-live="polite">제외 0개</strong><small id="remain"></small></div><button id="clear" class="btn" type="button">제외수 초기화</button></div><p id="excluded" class="list"></p><details><summary>사용한 10회 당첨번호 보기</summary><div class="draws" id="draws"></div><a class="sub" href="https://github.com/stjings/lotto/blob/main/data/all.json" target="_blank" rel="noopener noreferrer">기존 Lotto Lab 데이터 출처</a></details></section>
+<section aria-labelledby="filtertitle"><h2 id="filtertitle">내 조건</h2><p class="sub">처음에는 최근에 쓰던 조건이 들어 있어요. 제외수와 설정은 이 브라우저에 저장돼요.</p><form id="filters"><div class="fields">
+<fieldset><legend>합계</legend><div class="pair"><label class="caption">최소<input id="sumMin" type="number" min="21" max="255" required></label><label class="caption">최대<input id="sumMax" type="number" min="21" max="255" required></label></div></fieldset>
+<fieldset><legend>연속번호</legend><label class="caption">최대 연속 쌍<input id="consecutive" type="number" min="0" max="5" required></label></fieldset>
+<fieldset><legend>홀수 : 짝수</legend><div class="checkgrid" id="odd"></div></fieldset>
+<fieldset><legend>저 : 고 (1~22 / 23~45)</legend><div class="checkgrid" id="low"></div></fieldset>
+<fieldset><legend>소수 개수</legend><div class="pair"><label class="caption">최소<input id="primeMin" type="number" min="0" max="6" required></label><label class="caption">최대<input id="primeMax" type="number" min="0" max="6" required></label></div></fieldset>
+<fieldset><legend>직전 회차와 같은 번호</legend><div class="pair"><label class="caption">최소<input id="overMin" type="number" min="0" max="6" required></label><label class="caption">최대<input id="overMax" type="number" min="0" max="6" required></label></div></fieldset>
+<fieldset><legend>최종 조합</legend><div class="pair"><label class="caption">줄 수<input id="lines" type="number" min="1" max="20" required></label><label class="caption">번호당 최대 반복<input id="repeat" type="number" min="1" max="20" required></label></div></fieldset>
+<fieldset><legend>시뮬레이션</legend><label class="caption">생성할 후보 수<select id="runs"><option value="100">100회</option><option value="1000">1,000회</option><option value="10000">10,000회</option><option value="100000">100,000회</option></select></label></fieldset>
+</div><button id="resetFilters" class="btn spacer" type="button">기본 조건 복원</button><button id="run" class="btn primary run" type="submit">시뮬레이션 실행</button><p class="status" id="status" role="status"></p></form></section>
+<section id="output" aria-labelledby="resultTitle" hidden><h2 id="resultTitle" tabindex="-1">최종 번호</h2><div id="stats" class="stats"></div><div id="rows"></div><p id="shortfall" class="warn" hidden></p><details class="spacer"><summary>필터별 탈락 수 보기</summary><ul id="reasons"></ul><small>여러 조건을 못 맞춘 후보는 처음 탈락한 조건에만 집계돼요.</small></details><div id="handoff" class="actions spacer" hidden><button id="copyAll" class="btn" type="button">전체 번호 복사</button><a class="btn primary" href="https://www.dhlottery.co.kr/main" target="_blank" rel="noopener noreferrer">동행복권 공식 사이트 열기</a></div><p id="copyStatus" class="status" role="status"></p><p class="notice">번호는 복사해서 공식 사이트에서 직접 입력하세요. 자동 입력·구매·결제는 하지 않아요. 모든 조합의 1등 확률은 같아요.</p></section>
+</main>
+<script>
+const SEED=[{"draw_no":1246,"numbers":[16,22,23,24,27,28],"date":"2026-10-17"},{"draw_no":1247,"numbers":[8,14,21,22,42,45],"date":"2026-10-24"},{"draw_no":1248,"numbers":[16,18,27,36,38,42],"date":"2026-10-31"},{"draw_no":1249,"numbers":[2,11,16,25,34,35],"date":"2026-11-07"},{"draw_no":1250,"numbers":[1,5,18,23,27,28],"date":"2026-11-14"},{"draw_no":1251,"numbers":[14,18,19,29,40,45],"date":"2026-11-21"},{"draw_no":1252,"numbers":[9,19,23,28,33,44],"date":"2026-11-28"},{"draw_no":1253,"numbers":[6,12,16,20,32,41],"date":"2026-12-05"},{"draw_no":1254,"numbers":[24,33,36,39,41,43],"date":"2026-12-12"},{"draw_no":1255,"numbers":[4,14,16,23,31,45],"date":"2026-12-19"}];
+const SOURCE='https://raw.githubusercontent.com/stjings/lotto/main/data/all.json';
+const CFG={sumMin:110,sumMax:190,consecutive:2,primeMin:0,primeMax:5,overMin:0,overMax:2,lines:5,repeat:2,runs:100000,odd:[1,2,3,4,5],low:[1,2,3,4,5]};
+const KEY='lotto-simple-v2', DRAWKEY=KEY+'-draws';
+const primes=new Set([2,3,5,7,11,13,17,19,23,29,31,37,41,43]);
+const allowed=Object.keys(CFG).filter(k=>typeof CFG[k]==='number');
+const all=Array.from({length:45},(_,i)=>i+1);
+const $=id=>document.getElementById(id);
+const ko=n=>n.toLocaleString('ko-KR');
+const reasons=['합계','홀짝','고저','연속번호','소수','직전 중복'];
+function recent(input){
+ const map=new Map(); if(!Array.isArray(input)) return [];
+ for(const d of input){
+  if(!d||!Number.isInteger(d.draw_no)||d.draw_no<=0||!Array.isArray(d.numbers)||d.numbers.length!==6||new Set(d.numbers).size!==6||!d.numbers.every(n=>all.includes(n)))continue;
+  const date=String(d.date||'').slice(0,10);if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(Date.parse(date))) continue;
+  const row={draw_no:d.draw_no,numbers:d.numbers.slice().sort((a,b)=>a-b),date};
+  const prev=map.get(d.draw_no); if(prev&&(prev.date!==date||prev.numbers.join()!==row.numbers.join())) return [];
+  map.set(d.draw_no,row);
+ }
+ const ten=[...map.values()].sort((a,b)=>b.draw_no-a.draw_no).slice(0,10);
+ return ten.length===10&&ten.every((r,i)=>r.draw_no===ten[0].draw_no-i)?ten:[];
+}
+function counts(d){const f=Array(46).fill(0);d.forEach(x=>x.numbers.forEach(n=>f[n]++));return f;}
+function metrics(a,prev){
+ let sum=0,odd=0,low=0,con=0,prime=0,over=0;
+ for(let i=0;i<6;i++){const n=a[i];sum+=n;odd+=(n%2);low+=n<=22;con+=i>0&&a[i-1]+1===n;prime+=primes.has(n);over+=prev.has(n);}
+ return {sum,odd,low,con,prime,over};
+}
+function failure(m,s){return m.sum<s.sumMin||m.sum>s.sumMax?0:!s.odd.includes(m.odd)?1:!s.low.includes(m.low)?2:m.con>s.consecutive?3:m.prime<s.primeMin||m.prime>s.primeMax?4:m.over<s.overMin||m.over>s.overMax?5:-1;}
+function sample(pool){
+ const a=pool.slice();for(let i=0;i<6;i++){const j=i+Math.floor(Math.random()*(a.length-i));[a[i],a[j]]=[a[j],a[i]];}return a.slice(0,6).sort((x,y)=>x-y);
+}
+function choose(rows,n,cap){
+ let best=[];
+ for(let attempt=0;attempt<12&&best.length<n;attempt++){
+  const pick=[],usage=Array(46).fill(0),start=Math.floor(Math.random()*Math.max(1,rows.length));
+  for(let j=0;j<rows.length&&pick.length<n;j++){
+   const a=rows[(start+j)%rows.length];
+   if(a.some(x=>usage[x]>=cap))continue;
+   pick.push(a);a.forEach(x=>usage[x]++);
+  }
+  if(pick.length>best.length)best=pick;
+ }return best;
+}
+function expectedRound(now=Date.now()){
+ const base=Date.parse('2026-12-19T21:00:00+09:00');
+ return 1255+Math.floor((now-base)/604800000);
+}
+function settings(){return {...Object.fromEntries(allowed.map(k=>[k,Number($(k).value)])),...Object.fromEntries(['odd','low'].map(k=>[k,[...document.querySelectorAll('input[name='+k+']:checked')].map(x=>+x.value)]))};}
+function writeSettings(s){allowed.forEach(k=>{$(k).value=s[k]??CFG[k]});['odd','low'].forEach(k=>document.querySelectorAll('input[name='+k+']').forEach(x=>{x.checked=(Array.isArray(s[k])?s[k]:CFG[k]).includes(+x.value)}));}
+function readStore(k){try{return JSON.parse(localStorage.getItem(k));}catch{return null;}}
+function writeStore(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch{}}
+function buttonMarkup(){for(const key of ['odd','low'])$(key).innerHTML=Array.from({length:7},(_,i)=>'<label><input type="checkbox" name="'+key+'" value="'+i+'">'+i+':'+(6-i)+'</label>').join('');}
+let draws=recent(readStore(DRAWKEY)); const seed=recent(SEED);let mode=draws[0]?.draw_no>=seed[0].draw_no?'이 브라우저의 저장 기록':'내장 기록'; if(mode==='내장 기록')draws=seed;
+const saved=readStore(KEY), excluded=new Set(Array.isArray(saved?.excluded)?saved.excluded.filter(n=>all.includes(n)):[]);
+let selected=[],busy=false,loading=false;
+function persist(){writeStore(KEY,{excluded:[...excluded],settings:settings()});}
+function invalidate(){if(!$('output').hidden){$('output').hidden=true;selected=[];$('status').textContent='설정이 바뀌었어요. 다시 실행해 주세요.';}}
+function setSelection(){for(const b of $('grid').querySelectorAll('button')){const n=+b.dataset.num,on=excluded.has(n);b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',n+'번, '+b.dataset.freq+'회 출현, '+(on?'제외 취소':'제외 선택'));}
+ $('excludedCount').textContent='제외 '+excluded.size+'개';$('remain').textContent=' · 남은 번호 '+(45-excluded.size)+'개';$('excluded').textContent=excluded.size?[...excluded].sort((a,b)=>a-b).join(' · '):'선택한 제외수 없음';}
+function render(){
+ const f=counts(draws), stale=draws[0].draw_no<expectedRound();
+ $('source').textContent=draws[9].draw_no+'~'+draws[0].draw_no+'회 · 보너스 제외 · '+mode+(stale?' · 최신 회차 미반영 가능':'');
+ $('grid').innerHTML=all.map(n=>'<button type="button" class="num c'+Math.min(f[n],4)+'" data-num="'+n+'" data-freq="'+f[n]+'"><strong>'+n+'</strong><small>'+f[n]+'회</small></button>').join('');
+ $('draws').innerHTML=draws.map(d=>'<div><strong>'+d.draw_no+'회</strong> · '+d.numbers.join(' · ')+'</div>').join('');
+ setSelection();
+}
+async function refresh(){
+ if(loading||busy)return;loading=true;const b=$('refresh');b.disabled=true;b.textContent='갱신 확인 중…';
+ try{const response=await fetch(SOURCE,{cache:'no-store',signal:AbortSignal.timeout(6500)});if(!response.ok)throw Error('http');
+  const fresh=recent(await response.json());if(!fresh.length||fresh[0].draw_no<draws[0].draw_no)throw Error('old');
+  const changed=JSON.stringify(fresh)!==JSON.stringify(draws);
+  draws=fresh;mode='Lotto Lab 데이터';writeStore(DRAWKEY,draws);
+  if(changed){invalidate();render();}else{const stale=draws[0].draw_no<expectedRound();$('source').textContent=draws[9].draw_no+'~'+draws[0].draw_no+'회 · 보너스 제외 · '+mode+(stale?' · 최신 회차 미반영 가능':'');}
+ }catch{$('source').textContent=draws[9].draw_no+'~'+draws[0].draw_no+'회 · 보너스 제외 · '+mode+' · 갱신 확인 실패'+(draws[0].draw_no<expectedRound()?' · 최신 회차 미반영 가능':'');}
+ finally{loading=false;b.disabled=busy;b.textContent='데이터 새로고침';}
+}
+function validation(s,pool){
+ if(s.sumMin>s.sumMax||s.primeMin>s.primeMax||s.overMin>s.overMax)return '최소값은 최대값보다 클 수 없어요.';
+ if(!s.odd.length||!s.low.length)return '홀짝과 고저 비율을 각각 하나 이상 선택해 주세요.';
+ if(pool.length<6)return '남은 번호가 6개보다 적어요.';
+ if(pool.length*s.repeat<s.lines*6)return '남은 번호로는 이 줄 수와 반복 제한을 함께 만족할 수 없어요.';
+ return '';
+}
+function setBusy(on){busy=on;$('filters').querySelectorAll('input,select,button').forEach(x=>x.disabled=on);$('clear').disabled=on;$('refresh').disabled=on||loading;for(const b of $('grid').querySelectorAll('button'))b.disabled=on;}
+function renderResult(s,prev,passes,rows,fail){$('stats').textContent=ko(s.runs)+'회 생성 · '+ko(passes)+'회 통과 · '+ko(rows.length)+'개 고유 조합';
+ $('rows').innerHTML=selected.map((a,i)=>{const m=metrics(a,prev);return '<div class="result"><strong>'+(i+1)+'줄</strong><div class="combo">'+a.map(n=>'<span class="ball c'+Math.min(4,Math.floor((n-1)/10))+'">'+n+'</span>').join('')+'</div><small>합 '+m.sum+' · 홀짝 '+m.odd+':'+(6-m.odd)+' · 고저 '+m.low+':'+(6-m.low)+'</small><button type="button" class="btn" data-copy="'+i+'">복사</button></div>';}).join('');
+ $('reasons').innerHTML=reasons.map((k,i)=>'<li>'+k+': '+ko(fail[i])+'회</li>').join('');
+ $('shortfall').hidden=selected.length===s.lines;
+ $('shortfall').textContent=!selected.length?'이번 시뮬레이션에서는 조건을 통과한 조합이 없어요. 조건을 먼저 확인해 주세요.':'이번 표본에서 '+s.lines+'줄 중 '+selected.length+'줄을 뽑았어요. 조건을 바꾸지 않았어요.';
+ $('handoff').hidden=!selected.length;$('copyStatus').textContent='';$('output').hidden=false;
+}
+async function run(e){
+ e.preventDefault();if(busy)return;if(loading){$('status').textContent='데이터 확인이 끝난 뒤 다시 실행해 주세요.';return;}
+ const s=settings(),pool=all.filter(n=>!excluded.has(n)),err=validation(s,pool);$('output').hidden=true;selected=[];
+ if(err){$('status').textContent=err;return;}
+ const prev=new Set(draws[0].numbers), fails=Array(6).fill(0), unique=new Map();let passes=0;
+ setBusy(true);$('status').textContent='후보를 생성하고 있어요…';
+ try{for(let i=0;i<s.runs;){const end=Math.min(i+1500,s.runs);
+  for(;i<end;i++){const a=sample(pool),f=failure(metrics(a,prev),s);if(f>=0){fails[f]++;continue;}passes++;const k=a.join(',');if(!unique.has(k))unique.set(k,a);}
+  if(i<s.runs){$('status').textContent=ko(i)+' / '+ko(s.runs)+'회';await new Promise(resolve=>setTimeout(resolve,0));}
+ }
+ const rows=[...unique.values()];selected=choose(rows,s.lines,s.repeat);renderResult(s,prev,passes,rows,fails);
+ $('status').textContent='완료 · '+selected.length+'줄 생성';$('resultTitle').focus();
+ }catch{$('status').textContent='실행 중 문제가 생겼어요. 다시 시도해 주세요.';}finally{setBusy(false);}
+}
+async function copy(value){try{await navigator.clipboard.writeText(value);$('copyStatus').textContent='번호를 복사했어요.';}catch{window.prompt('번호를 선택해 복사하세요.',value);}}
+buttonMarkup();writeSettings(saved?.settings??CFG);render();$('grid').addEventListener('click',e=>{const b=e.target.closest('[data-num]');if(!b||busy)return;const n=+b.dataset.num;excluded.has(n)?excluded.delete(n):excluded.add(n);setSelection();invalidate();persist();});
+$('clear').onclick=()=>{excluded.clear();setSelection();invalidate();persist();};$('refresh').onclick=refresh;$('resetFilters').onclick=()=>{writeSettings(CFG);invalidate();persist();};
+$('filters').addEventListener('input',()=>{invalidate();persist();});$('filters').addEventListener('submit',run);
+$('rows').addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b)copy(selected[+b.dataset.copy].join(' '));});
+$('copyAll').onclick=()=>copy(selected.map(a=>a.join(' ')).join('\n'));refresh();
+</script></body></html>
